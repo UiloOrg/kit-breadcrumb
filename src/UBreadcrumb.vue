@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+
+import type { BreadcrumbItem, Emits, Props, Slots } from './breadcrumb.types';
+
+const props = withDefaults(defineProps<Props>(), {
+  items: () => [],
+  separator: '/',
+  label: '',
+});
+const emit = defineEmits<Emits>();
+defineSlots<Slots>();
+
+const list = computed(() => props.items ?? []);
+
+const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
+  if (!item.href) {
+    event.preventDefault();
+    return;
+  }
+  emit('navigate', item, event);
+};
+</script>
+
+<template>
+  <nav class="u-breadcrumb" :aria-label="label || undefined">
+    <ol class="u-breadcrumb__list">
+      <li v-for="(item, index) in list" :key="`${item.label}-${index}`" class="u-breadcrumb__item">
+        <slot name="item" :item="item" :index="index" :last="index === list.length - 1">
+          <a
+            v-if="item.href && index < list.length - 1"
+            class="u-breadcrumb__link"
+            :href="item.href"
+            @click="onClick(item, $event)"
+          >
+            {{ item.label }}
+          </a>
+          <span
+            v-else
+            class="u-breadcrumb__current"
+            :aria-current="index === list.length - 1 ? 'page' : undefined"
+          >
+            {{ item.label }}
+          </span>
+        </slot>
+        <span v-if="index < list.length - 1" class="u-breadcrumb__separator" aria-hidden="true">
+          {{ separator }}
+        </span>
+      </li>
+    </ol>
+  </nav>
+</template>
+
+<style scoped>
+.u-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-1);
+  font-size: var(--uilo-font-size-13);
+}
+
+.u-breadcrumb__link {
+  color: var(--uilo-color-text-secondary);
+  text-decoration: none;
+}
+
+.u-breadcrumb__link:hover {
+  color: var(--uilo-color-action-primary);
+}
+
+.u-breadcrumb__current {
+  color: var(--uilo-color-text-primary);
+}
+
+.u-breadcrumb__separator {
+  color: var(--uilo-color-text-disabled);
+}
+</style>

@@ -1,0 +1,10 @@
+{
+  "meta.title": "Breadcrumb",
+  "meta.description": "Shows the hierarchy path to the current page.",
+  "props.items": "Path items.",
+  "props.separator": "Separator.",
+  "props.label": "Accessible name.",
+  "events.navigate": "Emitted when an item is clicked.",
+  "slots.item": "Custom item rendering.",
+  "examples.BasicDemo": "Basic usage"
+}

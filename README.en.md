@@ -37,22 +37,22 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `items?` | `BreadcrumbItem[]` | `—` | Path items. |
-| `separator?` | `string` | `'/'` | Separator. |
-| `label?` | `string` | `—` | Accessible name. |
+| Prop         | Type               | Default | Description      |
+| ------------ | ------------------ | ------- | ---------------- |
+| `items?`     | `BreadcrumbItem[]` | `—`     | Path items.      |
+| `separator?` | `string`           | `'/'`   | Separator.       |
+| `label?`     | `string`           | `—`     | Accessible name. |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event      | Payload                                     | Description                      |
+| ---------- | ------------------------------------------- | -------------------------------- |
 | `navigate` | `[item: BreadcrumbItem, event: MouseEvent]` | Emitted when an item is clicked. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot   | Description            |
+| ------ | ---------------------- |
 | `item` | Custom item rendering. |
 
 ## Examples

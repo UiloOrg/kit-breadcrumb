@@ -23,7 +23,7 @@ const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
 </script>
 
 <template>
-  <nav class="u-breadcrumb" :aria-label="label || undefined">
+  <nav class="u-breadcrumb" v-bind="label ? { 'aria-label': label } : {}">
     <ol class="u-breadcrumb__list">
       <li v-for="(item, index) in list" :key="`${item.label}-${index}`" class="u-breadcrumb__item">
         <slot name="item" :item="item" :index="index" :last="index === list.length - 1">

@@ -1,22 +1,19 @@
 # UBreadcrumb Breadcrumb
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-breadcrumb/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Shows the hierarchy path to the current page.
 
 - Category：Navigation
 - Since：0.1.0
+- Repository：[UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-breadcrumb
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-breadcrumb/style.css';
 ```
 
 ## Usage
@@ -32,6 +29,10 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
   <UBreadcrumb :items="items" label="Breadcrumb" />
 </template>
 ```
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
@@ -51,10 +52,17 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
 
 ### Slots
 
-| Slot   | Description            |
-| ------ | ---------------------- |
-| `item` | Custom item rendering. |
+| Slot   | Payload                                                      | Description            |
+| ------ | ------------------------------------------------------------ | ---------------------- |
+| `item` | `item: BreadcrumbItem`<br>`index: number`<br>`last: boolean` | Custom item rendering. |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Basic usage
+#### `BreadcrumbItem`
+
+面包屑项。
+
+| Field   | Type     | Default | Description                  |
+| ------- | -------- | ------- | ---------------------------- |
+| `label` | `string` | `—`     | 可见文本。                   |
+| `href?` | `string` | `—`     | 跳转地址；最后一项通常省略。 |

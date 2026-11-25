@@ -1,68 +1,68 @@
-# UBreadcrumb 面包屑
+# UBreadcrumb Breadcrumb
 
-简体中文 | [English](https://github.com/UiloOrg/kit-breadcrumb/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-breadcrumb/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-展示当前页面的层级路径。
+Shows the hierarchy path to the current page.
 
-- 分类：导航
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
+- Category：Navigation
+- Since：0.1.0
+- Repository：[UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-breadcrumb
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
 import { UBreadcrumb } from '@uilo/kit-breadcrumb';
 
-const items = [{ label: '首页', href: '/' }, { label: '应用', href: '/apps' }, { label: '详情' }];
+const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, { label: 'Detail' }];
 </script>
 
 <template>
-  <UBreadcrumb :items="items" label="面包屑" />
+  <UBreadcrumb :items="items" label="Breadcrumb" />
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性         | 类型               | 默认值 | 说明         |
-| ------------ | ------------------ | ------ | ------------ |
-| `items?`     | `BreadcrumbItem[]` | `—`    | 路径项。     |
-| `separator?` | `string`           | `'/'`  | 分隔符。     |
-| `label?`     | `string`           | `—`    | 可访问名称。 |
+| Prop         | Type               | Default | Description      |
+| ------------ | ------------------ | ------- | ---------------- |
+| `items?`     | `BreadcrumbItem[]` | `—`     | Path items.      |
+| `separator?` | `string`           | `'/'`   | Separator.       |
+| `label?`     | `string`           | `—`     | Accessible name. |
 
-### 事件
+### Events
 
-| 事件       | 参数                                        | 说明               |
-| ---------- | ------------------------------------------- | ------------------ |
-| `navigate` | `[item: BreadcrumbItem, event: MouseEvent]` | 点击路径项时触发。 |
+| Event      | Payload                                     | Description                      |
+| ---------- | ------------------------------------------- | -------------------------------- |
+| `navigate` | `[item: BreadcrumbItem, event: MouseEvent]` | Emitted when an item is clicked. |
 
-### 插槽
+### Slots
 
-| 插槽   | 参数                                                         | 说明           |
-| ------ | ------------------------------------------------------------ | -------------- |
-| `item` | `item: BreadcrumbItem`<br>`index: number`<br>`last: boolean` | 自定义项渲染。 |
+| Slot   | Payload                                                      | Description            |
+| ------ | ------------------------------------------------------------ | ---------------------- |
+| `item` | `item: BreadcrumbItem`<br>`index: number`<br>`last: boolean` | Custom item rendering. |
 
-### 类型定义
+### Type definitions
 
 #### `BreadcrumbItem`
 
 面包屑项。
 
-| 字段    | 类型     | 默认值 | 说明                         |
-| ------- | -------- | ------ | ---------------------------- |
-| `label` | `string` | `—`    | 可见文本。                   |
-| `href?` | `string` | `—`    | 跳转地址；最后一项通常省略。 |
+| Field   | Type     | Default | Description                  |
+| ------- | -------- | ------- | ---------------------------- |
+| `label` | `string` | `—`     | 可见文本。                   |
+| `href?` | `string` | `—`     | 跳转地址；最后一项通常省略。 |

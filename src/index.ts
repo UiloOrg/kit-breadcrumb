@@ -4,4 +4,4 @@ export type {
   Emits as BreadcrumbEmits,
   Slots as BreadcrumbSlots,
   BreadcrumbItem,
-} from './breadcrumb.types';
+} from './UBreadcrumb.vue';

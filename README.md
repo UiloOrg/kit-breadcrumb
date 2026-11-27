@@ -9,6 +9,7 @@ Shows the hierarchy path to the current page.
 - Category：Navigation
 - Since：0.1.0
 - Repository：[UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
+- Documentation：[uilo.dev/components/breadcrumb](https://uilo.dev/components/breadcrumb)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-breadcrumb
 ```
 
 ## Usage
+
+```ts
+import { UBreadcrumb } from '@uilo/kit-breadcrumb';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -29,10 +36,6 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
   <UBreadcrumb :items="items" label="Breadcrumb" />
 </template>
 ```
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
@@ -60,9 +63,9 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
 
 #### `BreadcrumbItem`
 
-面包屑项。
+Breadcrumb item.
 
-| Field   | Type     | Default | Description                  |
-| ------- | -------- | ------- | ---------------------------- |
-| `label` | `string` | `—`     | 可见文本。                   |
-| `href?` | `string` | `—`     | 跳转地址；最后一项通常省略。 |
+| Field   | Type     | Default | Description                                   |
+| ------- | -------- | ------- | --------------------------------------------- |
+| `label` | `string` | `—`     | Visible text.                                 |
+| `href?` | `string` | `—`     | Target URL; usually omitted on the last item. |

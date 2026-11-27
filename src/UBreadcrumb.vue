@@ -1,9 +1,18 @@
 <script lang="ts">
-/** 面包屑项。 */
+/**
+ * 面包屑项。
+ * @en Breadcrumb item.
+ */
 export interface BreadcrumbItem {
-  /** 可见文本。 */
+  /**
+   * 可见文本。
+   * @en Visible text.
+   */
   label: string;
-  /** 跳转地址；最后一项通常省略。 */
+  /**
+   * 跳转地址；最后一项通常省略。
+   * @en Target URL; usually omitted on the last item.
+   */
   href?: string;
 }
 

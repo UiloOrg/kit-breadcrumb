@@ -9,6 +9,7 @@
 - 分类：导航
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
+- 文档：[uilo.dev/zh-CN/components/breadcrumb](https://uilo.dev/zh-CN/components/breadcrumb)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-breadcrumb
 ```
 
 ## 使用
+
+```ts
+import { UBreadcrumb } from '@uilo/kit-breadcrumb';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -29,10 +36,6 @@ const items = [{ label: '首页', href: '/' }, { label: '应用', href: '/apps' 
   <UBreadcrumb :items="items" label="面包屑" />
 </template>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

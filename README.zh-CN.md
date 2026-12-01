@@ -33,8 +33,31 @@ const items = [{ label: '首页', href: '/' }, { label: '应用', href: '/apps' 
 </script>
 
 <template>
-  <UBreadcrumb :items="items" label="面包屑" />
+  <div class="example-stack">
+    <UBreadcrumb :items="items" label="面包屑" />
+    <UBreadcrumb :items="items" label="图标与自定义分隔符">
+      <template #icon="{ index }">
+        <span v-if="index === 0" class="crumb-icon" aria-hidden="true" />
+      </template>
+      <template #separator="{ index }">{{ index === 0 ? '›' : '/' }}</template>
+    </UBreadcrumb>
+  </div>
 </template>
+
+<style scoped>
+.example-stack {
+  display: grid;
+  gap: var(--uilo-space-4);
+}
+
+.crumb-icon {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--uilo-color-action-primary);
+  border-radius: var(--uilo-radius-full);
+}
+</style>
 ```
 
 ## API
@@ -55,9 +78,11 @@ const items = [{ label: '首页', href: '/' }, { label: '应用', href: '/apps' 
 
 ### 插槽
 
-| 插槽   | 参数                                                         | 说明           |
-| ------ | ------------------------------------------------------------ | -------------- |
-| `item` | `item: BreadcrumbItem`<br>`index: number`<br>`last: boolean` | 自定义项渲染。 |
+| 插槽        | 参数                                                         | 说明           |
+| ----------- | ------------------------------------------------------------ | -------------- |
+| `item`      | `item: BreadcrumbItem`<br>`index: number`<br>`last: boolean` | 自定义项渲染。 |
+| `icon`      | `item: BreadcrumbItem`<br>`index: number`<br>`last: boolean` | 项图标。       |
+| `separator` | `item: BreadcrumbItem`<br>`index: number`                    | 自定义分隔符。 |
 
 ### 类型定义
 

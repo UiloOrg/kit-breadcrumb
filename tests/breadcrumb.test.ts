@@ -16,4 +16,17 @@ describe('UBreadcrumb', () => {
     await wrapper.find('a').trigger('click');
     expect(wrapper.emitted('navigate')?.[0]?.[0]).toEqual(items[0]);
   });
+
+  it('支持项图标与逐项分隔符', () => {
+    const wrapper = mount(UBreadcrumb, {
+      props: { items: [...items, { label: '编辑' }], separator: '/' },
+      slots: {
+        icon: ({ index }: { index: number }) => (index === 0 ? '⌂' : ''),
+        separator: ({ index }: { index: number }) => (index === 0 ? '›' : '/'),
+      },
+    });
+    expect(wrapper.find('.u-breadcrumb__icon').text()).toBe('⌂');
+    expect(wrapper.findAll('.u-breadcrumb__separator')[0]!.text()).toBe('›');
+    expect(wrapper.findAll('.u-breadcrumb__separator')[1]!.text()).toBe('/');
+  });
 });

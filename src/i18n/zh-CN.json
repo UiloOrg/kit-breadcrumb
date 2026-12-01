@@ -1,4 +1,12 @@
 {
   "meta.title": "面包屑",
-  "meta.description": "展示当前页面的层级路径。"
+  "meta.description": "展示当前页面的层级路径。",
+  "props.items": "路径项。",
+  "props.separator": "分隔符。",
+  "props.label": "可访问名称。",
+  "events.navigate": "点击路径项时触发。",
+  "slots.item": "自定义项渲染。",
+  "slots.icon": "项图标。",
+  "slots.separator": "自定义分隔符。",
+  "examples.BasicDemo": "基础用法"
 }

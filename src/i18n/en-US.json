@@ -6,5 +6,7 @@
   "props.label": "Accessible name.",
   "events.navigate": "Emitted when an item is clicked.",
   "slots.item": "Custom item rendering.",
+  "slots.icon": "Item icon.",
+  "slots.separator": "Custom separator.",
   "examples.BasicDemo": "Basic usage"
 }

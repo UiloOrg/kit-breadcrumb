@@ -39,6 +39,10 @@ export interface Emits {
 export interface Slots {
   /** 自定义项渲染。 */
   item: (props: { item: BreadcrumbItem; index: number; last: boolean }) => unknown;
+  /** 项图标。 */
+  icon: (props: { item: BreadcrumbItem; index: number; last: boolean }) => unknown;
+  /** 自定义分隔符。 */
+  separator: (props: { item: BreadcrumbItem; index: number }) => unknown;
 }
 </script>
 
@@ -69,6 +73,9 @@ const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
     <ol class="u-breadcrumb__list">
       <li v-for="(item, index) in list" :key="`${item.label}-${index}`" class="u-breadcrumb__item">
         <slot name="item" :item="item" :index="index" :last="index === list.length - 1">
+          <span v-if="$slots.icon" class="u-breadcrumb__icon">
+            <slot name="icon" :item="item" :index="index" :last="index === list.length - 1" />
+          </span>
           <a
             v-if="item.href && index < list.length - 1"
             class="u-breadcrumb__link"
@@ -86,7 +93,7 @@ const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
           </span>
         </slot>
         <span v-if="index < list.length - 1" class="u-breadcrumb__separator" aria-hidden="true">
-          {{ separator }}
+          <slot name="separator" :item="item" :index="index">{{ separator }}</slot>
         </span>
       </li>
     </ol>
@@ -109,6 +116,12 @@ const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
   align-items: center;
   gap: var(--uilo-space-1);
   font-size: var(--uilo-font-size-13);
+}
+
+.u-breadcrumb__icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--uilo-color-text-muted);
 }
 
 .u-breadcrumb__link {

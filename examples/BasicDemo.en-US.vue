@@ -5,5 +5,28 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
 </script>
 
 <template>
-  <UBreadcrumb :items="items" label="Breadcrumb" />
+  <div class="example-stack">
+    <UBreadcrumb :items="items" label="Breadcrumb" />
+    <UBreadcrumb :items="items" label="Icon and custom separator">
+      <template #icon="{ index }">
+        <span v-if="index === 0" class="crumb-icon" aria-hidden="true" />
+      </template>
+      <template #separator="{ index }">{{ index === 0 ? '›' : '/' }}</template>
+    </UBreadcrumb>
+  </div>
 </template>
+
+<style scoped>
+.example-stack {
+  display: grid;
+  gap: var(--uilo-space-4);
+}
+
+.crumb-icon {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--uilo-color-action-primary);
+  border-radius: var(--uilo-radius-full);
+}
+</style>

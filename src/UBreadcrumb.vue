@@ -47,14 +47,16 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   items: () => [],
   separator: '/',
   label: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UBreadcrumb', rawProps);
 defineSlots<Slots>();
 
 const list = computed(() => props.items ?? []);

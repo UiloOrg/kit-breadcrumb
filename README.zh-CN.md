@@ -66,9 +66,9 @@ const items = [{ label: '首页', href: '/' }, { label: '应用', href: '/apps' 
 
 | 属性         | 类型               | 默认值 | 说明         |
 | ------------ | ------------------ | ------ | ------------ |
-| `items?`     | `BreadcrumbItem[]` | `—`    | 路径项。     |
+| `items?`     | `BreadcrumbItem[]` | `[]`   | 路径项。     |
 | `separator?` | `string`           | `'/'`  | 分隔符。     |
-| `label?`     | `string`           | `—`    | 可访问名称。 |
+| `label?`     | `string`           | `''`   | 可访问名称。 |
 
 ### 事件
 

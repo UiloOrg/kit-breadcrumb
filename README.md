@@ -66,9 +66,9 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
 
 | Prop         | Type               | Default | Description      |
 | ------------ | ------------------ | ------- | ---------------- |
-| `items?`     | `BreadcrumbItem[]` | `—`     | Path items.      |
+| `items?`     | `BreadcrumbItem[]` | `[]`    | Path items.      |
 | `separator?` | `string`           | `'/'`   | Separator.       |
-| `label?`     | `string`           | `—`     | Accessible name. |
+| `label?`     | `string`           | `''`    | Accessible name. |
 
 ### Events
 

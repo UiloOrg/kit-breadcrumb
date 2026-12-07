@@ -24,8 +24,8 @@ const items = [{ label: 'Home', href: '/' }, { label: 'Apps', href: '/apps' }, {
 
 .crumb-icon {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: var(--uilo-size-8);
+  height: var(--uilo-size-8);
   background: var(--uilo-color-action-primary);
   border-radius: var(--uilo-radius-full);
 }

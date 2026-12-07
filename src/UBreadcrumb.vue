@@ -135,6 +135,11 @@ const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
   color: var(--uilo-color-action-primary);
 }
 
+.u-breadcrumb__link:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
+}
+
 .u-breadcrumb__current {
   color: var(--uilo-color-text-primary);
 }

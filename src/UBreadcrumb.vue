@@ -127,17 +127,17 @@ const onClick = (item: BreadcrumbItem, event: MouseEvent): void => {
 }
 
 .u-breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(var(--uilo-size-24), var(--uilo-control-height-touch-min));
   color: var(--uilo-color-text-secondary);
   text-decoration: none;
 }
 
-.u-breadcrumb__link:hover {
-  color: var(--uilo-color-action-primary);
-}
-
-.u-breadcrumb__link:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+@media (hover: hover) and (pointer: fine) {
+  .u-breadcrumb__link:hover {
+    color: var(--uilo-color-action-primary);
+  }
 }
 
 .u-breadcrumb__current {

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UBreadcrumb 面包屑
 
 [English](https://github.com/UiloOrg/kit-breadcrumb/blob/main/README.md) | 简体中文
@@ -52,8 +59,8 @@ const items = [{ label: '首页', href: '/' }, { label: '应用', href: '/apps' 
 
 .crumb-icon {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: var(--uilo-size-8);
+  height: var(--uilo-size-8);
   background: var(--uilo-color-action-primary);
   border-radius: var(--uilo-radius-full);
 }

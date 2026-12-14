@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-breadcrumb/blob/main/REA
 
 Shows the hierarchy path to the current page.
 
-- Category：Navigation
-- Since：0.1.0
-- Repository：[UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
-- Documentation：[uilo.dev/components/breadcrumb](https://uilo.dev/components/breadcrumb)
+- Category: Navigation
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-breadcrumb](https://github.com/UiloOrg/kit-breadcrumb)
+- Documentation: [uiloorg.github.io/kit/components/breadcrumb](https://uiloorg.github.io/kit/components/breadcrumb)
 
 ## Install
 

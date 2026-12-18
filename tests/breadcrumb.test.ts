@@ -17,6 +17,22 @@ describe('UBreadcrumb', () => {
     expect(wrapper.emitted('navigate')?.[0]?.[0]).toEqual(items[0]);
   });
 
+  it('链接地址失效后点击阻止默认跳转且不触发导航', () => {
+    const mutableItems: { label: string; href?: string }[] = [
+      { label: '首页', href: '/' },
+      { label: '详情' },
+    ];
+    const wrapper = mount(UBreadcrumb, { props: { items: mutableItems } });
+    const anchor = wrapper.find('a');
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+    mutableItems[0]!.href = undefined;
+    anchor.element.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(wrapper.emitted('navigate')).toBeUndefined();
+  });
+
   it('支持项图标与逐项分隔符', () => {
     const wrapper = mount(UBreadcrumb, {
       props: { items: [...items, { label: '编辑' }], separator: '/' },

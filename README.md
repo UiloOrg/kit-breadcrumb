@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-breadcrumb/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Shows the hierarchy path to the current page.
 
 - Category: Navigation

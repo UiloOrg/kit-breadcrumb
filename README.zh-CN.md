@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-breadcrumb/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 展示当前页面的层级路径。
 
 - 分类：导航

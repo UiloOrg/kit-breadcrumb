@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-breadcrumb",
   "version": "1.0.0",
-  "description": "Uilo base-vue 面包屑组件",
+  "description": "Breadcrumb component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

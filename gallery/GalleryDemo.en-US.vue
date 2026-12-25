@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { UBreadcrumb } from '@uilo/kit-breadcrumb';
 
-const items = [{ label: '首页', href: '/' }, { label: '应用' }, { label: '详情' }];
+const items = [{ label: 'Home', href: '/' }, { label: 'App' }, { label: 'Details' }];
 </script>
 
 <template>

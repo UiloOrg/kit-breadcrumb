@@ -13,7 +13,9 @@ describe('UBreadcrumb', () => {
 
   it('点击上游项触发导航', async () => {
     const wrapper = mount(UBreadcrumb, { props: { items } });
-    await wrapper.find('a').trigger('click');
+    const anchor = wrapper.find('a');
+    anchor.element.addEventListener('click', (event) => event.preventDefault());
+    await anchor.trigger('click');
     expect(wrapper.emitted('navigate')?.[0]?.[0]).toEqual(items[0]);
   });
 
